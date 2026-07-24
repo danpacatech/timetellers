@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: About
+description: Meet the hosts of Time Tellers.
+---
+<div class="wrap page-content">
+  <h1>About Time Tellers</h1>
+  <p>{{ site.description }} Every episode digs into the odd, overlooked, and occasionally absurd corners of American history &mdash; from Cold War espionage to the strange state laws still on the books.</p>
+
+  <h2>The Hosts</h2>
+  <div class="host-grid">
+    {% for host in hosts %}
+    <div class="host-card">
+      <h3>{{ host.name }}</h3>
+      <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; color: var(--magenta); font-weight: 600;">{{ host.role }}</p>
+      <p>{{ host.bio }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>

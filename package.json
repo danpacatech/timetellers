@@ -1,0 +1,15 @@
+{
+  "name": "timetellers-site",
+  "version": "1.0.0",
+  "description": "Time Tellers Podcast website (Eleventy + Netlify, RSS-driven episode archive)",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "rss-parser": "^3.13.0",
+    "sanitize-html": "^2.13.0"
+  }
+}
