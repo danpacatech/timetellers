@@ -1,0 +1,44 @@
+---
+layout: base.njk
+pagination:
+  data: episodes
+  size: 1
+  alias: ep
+permalink: "/episodes/{{ ep.slug }}/"
+eleventyComputed:
+  title: "{{ ep.title }}"
+  description: "{{ ep.summary | truncate(150) }}"
+  ogImage: "{{ ep.image }}"
+---
+<div class="wrap episode-detail">
+  <a class="back-link" href="/episodes/">← All Episodes</a>
+
+  <div class="episode-header">
+    {% if ep.image %}<img src="{{ ep.image }}" alt="{{ ep.title }}">{% endif %}
+    <div class="episode-header-text">
+      <div class="episode-tags">
+        {% if ep.season %}<span class="tag">Season {{ ep.season }}</span>{% endif %}
+        {% if ep.episodeNumber %}<span class="tag">Episode {{ ep.episodeNumber }}</span>{% endif %}
+        {% if ep.episodeType == "bonus" %}<span class="tag">Bonus</span>{% endif %}
+        {% if ep.duration %}<span class="tag">{{ ep.duration | formatDuration }}</span>{% endif %}
+      </div>
+      <h1>{{ ep.title }}</h1>
+      <p style="color: var(--cream-dim); font-size: 0.95rem;">{{ ep.pubDate | formatDate }}</p>
+
+      {% if ep.audioUrl %}
+      <audio controls preload="none" src="{{ ep.audioUrl }}"></audio>
+      {% endif %}
+
+      <div class="episode-links">
+        {% if ep.link %}<a href="{{ ep.link }}" target="_blank" rel="noopener">Listen on Podbean</a>{% endif %}
+        {% if site.platforms.apple %}<a href="{{ site.platforms.apple }}" target="_blank" rel="noopener">Apple Podcasts</a>{% endif %}
+        {% if site.platforms.spotify %}<a href="{{ site.platforms.spotify }}" target="_blank" rel="noopener">Spotify</a>{% endif %}
+        {% if ep.transcriptUrl %}<a href="{{ ep.transcriptUrl }}" target="_blank" rel="noopener">Transcript</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="episode-body">
+    {{ ep.description | cleanHtml | safe }}
+  </div>
+</div>
